@@ -36,7 +36,7 @@ public class SecurityConfig {
                     .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
                     .accessDeniedHandler((request, response, ex) -> response.setStatus(HttpStatus.FORBIDDEN.value())))
                 .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/error").permitAll()
+                    .requestMatchers("/error", "/actuator/health").permitAll()
                         // Comprador (USER) y staff (STAFF) pueden consultar eventos y aforo
                         .requestMatchers(HttpMethod.GET, "/api/v1/eventos/**").hasAnyRole("USER", "STAFF")
                         // Reservar aforo: STAFF o la cuenta de servicio de ms-ordenes (rol SERVICE)
